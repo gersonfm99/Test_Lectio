@@ -1,0 +1,290 @@
+<!doctype html><html lang="es" data-theme="dia"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lectio · Guía de diseño</title>
+<style>
+:root{
+  --sky-a:#bfe1ea; --sky-b:#e9f3e2;
+  --hill-a:#9ec7a4; --hill-b:#7bae86; --hill-c:#5f9670;
+  --sun:#f6e9bc; --tree:#6fa77e; --tree-2:#7db089; --trunk:#8a6247;
+  --bg:#eef4ec; --bg-2:#f6efe0;
+  --surface:#fffdf7; --surface-2:#f3ecdb; --surface-3:#ece3cf;
+  --ink:#38473d; --ink-soft:#6f7f72; --ink-faint:#98a394;
+  --line:#e3dcc9; --line-soft:#efe8d7;
+  --brand:#6f9e79; --brand-deep:#557c60; --brand-soft:#dcebdd;
+  --accent:#e2a079; --accent-soft:#f6e2d1;
+  --sky:#93bdd0; --gold:#e3b95e; --heart:#d98a8a;
+  --good:#7fb693; --warn:#dcae62;
+  --shadow:0 6px 22px rgba(63,90,72,.10);
+  --shadow-lg:0 14px 40px rgba(63,90,72,.16);
+  --radius:20px; --radius-sm:13px; --radius-lg:28px;
+  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --font-sans:"Nunito","Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+[data-theme="atardecer"]{
+  --sky-a:#f7d9bd; --sky-b:#f4dbe2;
+  --hill-a:#e0ab9a; --hill-b:#cd8f88; --hill-c:#b0757b;
+  --sun:#f6d29a; --tree:#c98c7a; --tree-2:#d8a58f; --trunk:#8a5c4e;
+  --bg:#f7e5d6; --bg-2:#f1dde3;
+  --surface:#fff8f1; --surface-2:#f6e6dc; --surface-3:#efd9cf;
+  --ink:#54414c; --ink-soft:#8a7079; --ink-faint:#b09aa2;
+  --line:#eed9cf; --line-soft:#f5e6dd;
+  --brand:#d38b78; --brand-deep:#b26f5e; --brand-soft:#f6ddd2;
+  --accent:#c98aa6; --accent-soft:#f2dbe6;
+  --sky:#c3a9cf; --gold:#e6b968; --heart:#d17e8e;
+  --shadow:0 6px 22px rgba(120,80,80,.12);
+  --shadow-lg:0 14px 40px rgba(120,80,80,.18);
+}
+[data-theme="noche"]{
+  --sky-a:#26323f; --sky-b:#3a3752;
+  --hill-a:#39516a; --hill-b:#2c4257; --hill-c:#213445;
+  --sun:#e9edd0; --tree:#4d7a68; --tree-2:#5c8a75; --trunk:#5b4636;
+  --bg:#202a33; --bg-2:#28243a;
+  --surface:#2a343d; --surface-2:#323d47; --surface-3:#3a4650;
+  --ink:#e8eef0; --ink-soft:#a9b7bd; --ink-faint:#7e8d94;
+  --line:#3a4650; --line-soft:#333e47;
+  --brand:#8fb9a6; --brand-deep:#a7cdbc; --brand-soft:#33463f;
+  --accent:#e2a887; --accent-soft:#463a34;
+  --sky:#8fb0c4; --gold:#e3c072; --heart:#dd9a9a;
+  --shadow:0 6px 24px rgba(0,0,0,.30);
+  --shadow-lg:0 16px 44px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:
+  radial-gradient(120% 60% at 50% -10%,var(--bg-2),transparent),var(--bg);
+  color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 80px}
+.serif{font-family:Georgia,"Iowan Old Style",serif}
+.eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;color:var(--brand-deep);opacity:.85}
+h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,46px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.5px}
+h2{font-family:Georgia,serif;font-size:23px;margin:0}
+.lede{color:var(--ink-soft);font-size:16px;max-width:60ch}
+header.hero{position:relative;padding:54px 0 26px;text-align:center}
+.leaf{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--tree),var(--brand-deep));color:#fff;box-shadow:0 10px 26px rgba(90,124,96,.35)}
+.leaf svg{width:30px;height:30px}
+.themebar{display:inline-flex;gap:6px;margin-top:20px;padding:5px;border-radius:99px;background:var(--surface);box-shadow:0 6px 18px rgba(60,71,61,.12);border:1px solid var(--line-soft)}
+.themebar button{border:0;background:transparent;font:inherit;font-weight:800;font-size:13px;color:var(--ink-soft);
+  padding:8px 15px;border-radius:99px;cursor:pointer;transition:.18s}
+.themebar button.on{background:var(--brand);color:#fff}
+section{margin-top:40px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head .num{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--brand);opacity:.7;flex:none}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:22px;
+  box-shadow:0 8px 24px rgba(60,71,61,.07);padding:20px;margin-top:16px}
+.stage{border-radius:18px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}
+/* árbol */
+.hero-demo{position:relative;height:210px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky-a),var(--sky-b))}
+.hero-demo svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:18px;bottom:14px;right:18px;color:#fff;text-shadow:0 1px 10px rgba(30,45,35,.35)}
+.hero-copy .g{font-family:Georgia,serif;font-size:20px;font-weight:700}
+.hero-copy .p{font-size:12.5px;opacity:.95}
+/* econ */
+.econ-demo{position:relative;height:180px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky-b),var(--bg-2))}
+.econ-demo svg{position:absolute;inset:0;width:100%;height:100%}
+.econ-copy{position:absolute;left:16px;bottom:12px}
+.econ-copy .v{font-family:Georgia,serif;font-size:26px;font-weight:800;color:var(--brand-deep)}
+.econ-copy .l{font-size:12px;font-weight:800;color:var(--ink-soft)}
+/* controles */
+.ctrl{margin-top:16px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ink-soft);margin-bottom:7px}
+.ctrl label b{color:var(--brand-deep);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:99px;
+  background:var(--surface-3);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 3px 8px rgba(60,71,61,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--brand);border:3px solid #fff;cursor:pointer}
+.readout{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:700}
+.chip b{font-family:Georgia,serif;color:var(--brand-deep)}
+/* galería */
+.gal-cat{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--ink-faint);margin:22px 2px 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.item{text-align:center}
+.item .cover{width:100%;aspect-ratio:3/4;border-radius:13px;overflow:hidden;position:relative;
+  box-shadow:0 4px 12px rgba(60,71,61,.12);border:1px solid rgba(0,0,0,.04)}
+.item .cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.item .nm{font-size:12px;font-weight:800;margin-top:7px}
+.item .id{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--ink-faint);margin-top:1px}
+/* edición */
+.edit{border-left:4px solid var(--brand);padding:2px 0 2px 16px;margin-top:18px}
+.edit h3{font-size:15px;margin-bottom:4px}
+.edit p{font-size:13.5px;color:var(--ink-soft)}
+pre{background:#2c332c;color:#e8f0e2;border-radius:12px;padding:13px 15px;overflow:auto;font-size:12px;
+  font-family:ui-monospace,Menlo,monospace;line-height:1.5;margin-top:10px}
+pre .k{color:#a7d1ae}pre .s{color:#e3b95e}pre .c{color:#8aa08e;font-style:italic}
+.note{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+<header class="hero">
+  <div class="leaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 9-10 1 6-2 11-2 17"/><path d="M11 20c0-4 2-7 6-9"/></svg></div>
+  <div class="eyebrow">Guía de diseño</div>
+  <h1>El jardín de Lectio</h1>
+  <p class="lede" style="margin:0 auto">Todo el arte está dibujado a mano en SVG, sin imágenes externas. Aquí puedes verlo y mover los controles para entender cómo crece según lees. Cambia de tema para ver los tres ambientes.</p>
+  <div class="themebar" id="themebar">
+    <button data-t="dia" class="on">Día</button>
+    <button data-t="atardecer">Atardecer</button>
+    <button data-t="noche">Noche</button>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="num">01</span><h2 class="serif">El árbol que crece</h2></div>
+  <p class="lede">Es el protagonista de la pantalla de Inicio. Cuanto más lees, más se agranda y le salen flores.</p>
+  <div class="card">
+    <div class="hero-demo" id="treeStage"></div>
+    <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="ctrl"><label>Capítulos de la Biblia <b><span id="chO">0</span>/1189</b></label><input type="range" id="chR" min="0" max="1189" value="0"></div>
+      <div class="ctrl"><label>Libros terminados <b id="fbO">0</b></label><input type="range" id="fbR" min="0" max="15" value="0"></div>
+    </div>
+    <div class="readout">
+      <span class="chip">Crecimiento <b id="gO">0.02</b></span>
+      <span class="chip">Escala del árbol <b id="scO">0.63</b>×</span>
+      <span class="chip">Flores <b id="flO">0</b></span>
+    </div>
+    <p class="note">Fórmula real: <code>g = (capítulos/1189)·0.6 + min(terminados/10,1)·0.4</code>, entre 0.02 y 1. La escala es <code>0.62 + g·0.52</code> y las flores <code>redondeo(g·10)</code>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">02</span><h2 class="serif">La cartera de Economía</h2></div>
+  <p class="lede">La cabecera de la sección Economía. Cada libro que lees añade velas y las hace más altas, como una cartera que sube.</p>
+  <div class="card">
+    <div class="econ-demo" id="econStage"></div>
+    <div class="ctrl"><label>Libros de economía leídos <b id="ebO">0</b></label><input type="range" id="ebR" min="0" max="12" value="0"></div>
+    <div class="readout">
+      <span class="chip">Crecimiento <b id="egO">0.08</b></span>
+      <span class="chip">Nº de velas <b id="ncO">4</b></span>
+    </div>
+    <p class="note">Fórmula real: <code>g = libros/8</code> (mín 0.08), <code>nº velas = 4 + redondeo(g·6)</code> y la altura de cada vela sube con <code>g</code>. En la app el color verde/rojo de cada vela es aleatorio en cada visita.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">03</span><h2 class="serif">Galería de portadas</h2></div>
+  <p class="lede">Las 26 ilustraciones disponibles. Debajo de cada una está su <em>id</em>: ese es el texto que se usa en el código para elegirla.</p>
+  <div id="gallery"></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">04</span><h2 class="serif">Cómo editarlo</h2></div>
+  <p class="lede">Todo vive en un único archivo, <code>lectio.html</code>. Estos son los puntos que tocar según lo que quieras cambiar.</p>
+
+  <div class="edit"><h3>🎨 Colores y ambiente</h3><p>Cambia los bloques CSS <code>:root</code>, <code>[data-theme="atardecer"]</code> y <code>[data-theme="noche"]</code>. Variables clave del jardín:</p>
+  <pre><span class="c">/* copa y tronco del árbol */</span>
+<span class="k">--tree</span>:<span class="s">#6fa77e</span>; <span class="k">--tree-2</span>:<span class="s">#7db089</span>; <span class="k">--trunk</span>:<span class="s">#8a6247</span>;
+<span class="c">/* colinas del fondo */</span>
+<span class="k">--hill-a</span>:<span class="s">#9ec7a4</span>; <span class="k">--hill-b</span>:<span class="s">#7bae86</span>; <span class="k">--hill-c</span>:<span class="s">#5f9670</span>;
+<span class="c">/* acento y marca */</span>
+<span class="k">--brand</span>:<span class="s">#6f9e79</span>; <span class="k">--accent</span>:<span class="s">#e2a079</span>;</pre></div>
+
+  <div class="edit"><h3>🌱 Velocidad de crecimiento del árbol</h3><p>Función <code>growth()</code> (los pesos <code>0.6</code> / <code>0.4</code> y el <code>/10</code> de terminados) y <code>heroHTML()</code> (la escala <code>0.62 + g*0.52</code> y las <code>g*10</code> flores). Para que crezca antes, sube los pesos o baja el mínimo.</p>
+  <pre><span class="k">function</span> growth(){ <span class="k">return</span> clamp((chapters/1189)*<span class="s">0.6</span>
+        + min(finished/<span class="s">10</span>,1)*<span class="s">0.4</span>, <span class="s">0.02</span>, 1); }</pre></div>
+
+  <div class="edit"><h3>📈 La cartera de economía</h3><p>Función <code>econHero()</code>: cambia <code>read/8</code> (cuántos libros para llenarla), <code>4 + g*6</code> (nº de velas) y los colores <code>#8bbf9f</code> (sube) y <code>#e0a0a0</code> (baja).</p></div>
+
+  <div class="edit"><h3>🖼️ Añadir una portada nueva</h3><p>Añade una entrada a <code>Object.assign(MOTIFS,{…})</code> con su degradado y su SVG, y mete su <em>id</em> en el array <code>EXTRA_MOTIFS</code> para que aparezca en el selector al crear un libro.</p>
+  <pre><span class="k">Object.assign</span>(MOTIFS,{
+  miPortada:{ grad:<span class="s">'linear-gradient(180deg,#dfeecf,#eef4e0)'</span>,
+    art:<span class="s">`&lt;svg viewBox="0 0 120 80" ...&gt;...&lt;/svg&gt;`</span> }
+});
+EXTRA_MOTIFS.push(<span class="s">'miPortada'</span>);</pre>
+  <p class="note">El SVG usa <code>viewBox="0 0 120 80"</code> y se recorta para llenar la tarjeta. El fondo lo pone el degradado; dibuja encima las formas.</p></div>
+</section>
+
+<p class="note" style="text-align:center;margin-top:40px">Lectio · tu jardín de lectura 🌱 — dime qué quieres cambiar y lo ajusto por ti.</p>
+</div>
+
+<script>
+const MOTIFS = {
+  meadow:{grad:'linear-gradient(180deg,#bfe1ea,#e9f3e2)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="96" cy="22" r="12" fill="#f7ecb8"/><ellipse cx="30" cy="20" rx="15" ry="6" fill="#fff" opacity=".65"/><ellipse cx="46" cy="23" rx="11" ry="5" fill="#fff" opacity=".5"/><path d="M0 60 Q30 46 60 56 T120 52 V80 H0Z" fill="#9ec7a4"/><path d="M0 68 Q40 56 80 66 T120 62 V80 H0Z" fill="#7bae86"/><path d="M0 76 Q50 68 120 74 V80 H0Z" fill="#5f9670"/></svg>`},
+  mountains:{grad:'linear-gradient(180deg,#cfe3ec,#eef4ec)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="24" cy="20" r="9" fill="#f3e6c8"/><path d="M-5 80 L35 30 L70 80Z" fill="#8fa9b8"/><path d="M35 30 L44 42 L26 42Z" fill="#eef2f5"/><path d="M45 80 L82 34 L120 80Z" fill="#6f8ea0"/><path d="M82 34 L90 46 L74 46Z" fill="#e7edf1"/><path d="M0 70 Q60 60 120 68 V80 H0Z" fill="#5c7c6b"/></svg>`},
+  sinai:{grad:'linear-gradient(180deg,#f3dcc0,#f6ecd6)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="92" cy="24" r="11" fill="#f4d79b"/><path d="M-5 80 L40 26 L88 80Z" fill="#c99b6e"/><path d="M40 26 L50 40 L30 40Z" fill="#e8c79e"/><path d="M0 66 Q40 58 120 66 V80 H0Z" fill="#d9b483"/><path d="M0 74 Q60 66 120 74 V80 H0Z" fill="#c39a68"/></svg>`},
+  castle:{grad:'linear-gradient(180deg,#d7e0ea,#efeee6)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="98" cy="20" r="9" fill="#f3e7c4"/><path d="M0 62 Q60 50 120 60 V80 H0Z" fill="#8ba07f"/><g fill="#6d6b78"><rect x="44" y="34" width="32" height="26"/><rect x="40" y="30" width="8" height="30"/><rect x="72" y="30" width="8" height="30"/><rect x="56" y="24" width="8" height="36"/></g><path d="M56 24 L60 18 L64 24Z" fill="#c98b7a"/><rect x="57" y="46" width="6" height="14" fill="#4a4854"/><path d="M0 72 Q60 64 120 72 V80 H0Z" fill="#5f7a63"/></svg>`},
+  forest:{grad:'linear-gradient(180deg,#cfe0dd,#e9f0e6)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="96" cy="18" r="8" fill="#eee6c9"/><path d="M0 64 Q60 54 120 62 V80 H0Z" fill="#7c9a86"/><g fill="#4f7a5f"><path d="M20 62 L28 38 L36 62Z"/><path d="M46 64 L56 34 L66 64Z"/><path d="M80 62 L88 40 L96 62Z"/></g><g fill="#639a72"><path d="M22 54 L28 34 L34 54Z"/><path d="M48 54 L56 30 L64 54Z"/><path d="M82 54 L88 36 L94 54Z"/></g><path d="M0 74 Q60 66 120 74 V80 H0Z" fill="#3f6650"/></svg>`},
+  sea:{grad:'linear-gradient(180deg,#bfe0ea,#dfeef0)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="26" cy="20" r="10" fill="#f6e6b0"/><path d="M0 50 H120 V80 H0Z" fill="#8fc0d0"/><path d="M0 58 Q30 54 60 58 T120 58 V80 H0Z" fill="#79b0c4" opacity=".8"/><path d="M70 52 L86 52 L82 60 L74 60Z" fill="#8a5a44"/><rect x="77" y="36" width="2" height="16" fill="#6b4632"/><path d="M79 38 L92 50 L79 50Z" fill="#f2ede0"/><path d="M79 38 L67 50 L79 50Z" fill="#e8dfcb"/><path d="M0 68 Q40 64 120 68 V80 H0Z" fill="#5f97ab" opacity=".7"/></svg>`},
+  sunrise:{grad:'linear-gradient(180deg,#f6d9b8,#f7ecdc)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="60" cy="56" r="26" fill="#f7dca0" opacity=".55"/><circle cx="60" cy="56" r="16" fill="#f5cf86"/><path d="M0 58 Q30 50 60 56 T120 54 V80 H0Z" fill="#c9a888"/><path d="M0 68 Q40 60 120 66 V80 H0Z" fill="#a9825f"/><path d="M28 24 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="#7c5a44" stroke-width="1.4"/></svg>`},
+  night:{grad:'linear-gradient(180deg,#2c3550,#4a4a63)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="92" cy="22" r="11" fill="#eef0d8"/><circle cx="88" cy="19" r="9" fill="#3a4360"/><g fill="#f2f0d8"><circle cx="20" cy="18" r="1.2"/><circle cx="36" cy="28" r="1"/><circle cx="54" cy="14" r="1.3"/><circle cx="66" cy="30" r="1"/><circle cx="30" cy="40" r="1"/><circle cx="14" cy="34" r="1.1"/></g><path d="M0 60 Q60 50 120 60 V80 H0Z" fill="#242c44"/><path d="M0 72 Q50 66 120 72 V80 H0Z" fill="#1a2136"/></svg>`},
+  cosmos:{grad:'linear-gradient(180deg,#2b2748,#43335e)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="#efe9d0"><circle cx="18" cy="20" r="1.2"/><circle cx="40" cy="14" r="1"/><circle cx="100" cy="18" r="1.3"/><circle cx="76" cy="12" r="1"/><circle cx="58" cy="26" r="1"/><circle cx="30" cy="34" r="1"/></g><circle cx="66" cy="46" r="20" fill="#8a7bb0"/><circle cx="60" cy="40" r="6" fill="#a99cc8" opacity=".7"/><ellipse cx="66" cy="46" rx="30" ry="7" fill="none" stroke="#d8c9a6" stroke-width="2" opacity=".8"/></svg>`},
+  blossom:{grad:'linear-gradient(180deg,#f6dbe4,#f6ecdf)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="24" cy="20" r="9" fill="#f7e3c2"/><path d="M0 44 Q30 40 60 46 T120 40" fill="none" stroke="#8a6a58" stroke-width="2.4"/><path d="M40 45 q6 -10 16 -8" fill="none" stroke="#8a6a58" stroke-width="1.8"/><g fill="#f3b8ca"><circle cx="30" cy="42" r="4"/><circle cx="52" cy="38" r="4"/><circle cx="70" cy="44" r="4"/><circle cx="90" cy="40" r="4"/><circle cx="56" cy="30" r="3.5"/></g><g fill="#fff" opacity=".85"><circle cx="30" cy="42" r="1.4"/><circle cx="52" cy="38" r="1.4"/><circle cx="70" cy="44" r="1.4"/><circle cx="90" cy="40" r="1.4"/></g><path d="M0 66 Q60 60 120 66 V80 H0Z" fill="#cf9bb0" opacity=".5"/></svg>`},
+  tree:{grad:'linear-gradient(180deg,#c9e6dc,#eef4e6)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="96" cy="18" r="8" fill="#f3e8c6"/><path d="M0 64 Q60 54 120 62 V80 H0Z" fill="#8fbf98"/><rect x="57" y="44" width="6" height="20" rx="2" fill="#8a6247"/><circle cx="60" cy="38" r="16" fill="#6fa77e"/><circle cx="50" cy="42" r="10" fill="#7db089"/><circle cx="72" cy="42" r="10" fill="#649a72"/><path d="M0 74 Q60 66 120 74 V80 H0Z" fill="#5f8f6c"/></svg>`},
+  scroll:{grad:'linear-gradient(180deg,#e6ddc9,#f3ecdb)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><rect x="30" y="20" width="60" height="42" rx="3" fill="#f4ecd6"/><rect x="26" y="18" width="8" height="46" rx="4" fill="#d9c8a0"/><rect x="86" y="18" width="8" height="46" rx="4" fill="#d9c8a0"/><g stroke="#b8a274" stroke-width="1.6"><line x1="40" y1="30" x2="80" y2="30"/><line x1="40" y1="38" x2="80" y2="38"/><line x1="40" y1="46" x2="72" y2="46"/></g><path d="M92 26 L104 14" stroke="#8a6a4c" stroke-width="2"/><path d="M104 14 l3 -1 -1 3z" fill="#8a6a4c"/></svg>`},
+  book:{grad:'linear-gradient(180deg,#d7e2e6,#eef1ea)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><path d="M60 26 C48 20 34 20 26 24 V58 C34 54 48 54 60 60Z" fill="#f3ecd8"/><path d="M60 26 C72 20 86 20 94 24 V58 C86 54 72 54 60 60Z" fill="#e8dfc6"/><path d="M60 26 V60" stroke="#c2b48a" stroke-width="1.6"/><g stroke="#c2b48a" stroke-width="1.2"><line x1="32" y1="32" x2="54" y2="34"/><line x1="32" y1="40" x2="54" y2="42"/><line x1="66" y1="34" x2="88" y2="32"/><line x1="66" y1="42" x2="88" y2="40"/></g></svg>`},
+  rainbow:{grad:'linear-gradient(180deg,#cfeaf0,#eef6ea)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width="4"><path d="M20 66 A40 40 0 0 1 100 66" stroke="#eeae9e"/><path d="M26 66 A34 34 0 0 1 94 66" stroke="#f0d29a"/><path d="M32 66 A28 28 0 0 1 88 66" stroke="#a9cf9e"/><path d="M38 66 A22 22 0 0 1 82 66" stroke="#9ec4de"/></g><ellipse cx="28" cy="30" rx="12" ry="6" fill="#fff" opacity=".85"/><ellipse cx="94" cy="34" rx="12" ry="6" fill="#fff" opacity=".85"/><path d="M0 66 Q60 60 120 66 V80 H0Z" fill="#8fbf94"/></svg>`},
+  fog:{grad:'linear-gradient(180deg,#39414a,#565b60)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="90" cy="22" r="10" fill="#dfe2d8"/><path d="M40 66 L44 40 M44 48 L36 40 M44 46 L52 38 M44 42 L48 34" stroke="#2c2f34" stroke-width="2" fill="none"/><path d="M0 56 Q60 50 120 56 V80 H0Z" fill="#2b2f35"/><ellipse cx="40" cy="60" rx="42" ry="6" fill="#8a9299" opacity=".4"/><ellipse cx="92" cy="66" rx="40" ry="6" fill="#8a9299" opacity=".35"/></svg>`},
+  lyre:{grad:'linear-gradient(180deg,#cfd9ea,#eef0ea)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="#e7d9a0"><circle cx="24" cy="18" r="1.2"/><circle cx="96" cy="20" r="1.2"/><circle cx="70" cy="14" r="1"/></g><path d="M46 58 C40 40 46 24 58 20 C54 34 56 48 60 58Z" fill="#d8b46a"/><path d="M74 58 C80 40 74 24 62 20 C66 34 64 48 60 58Z" fill="#c99f56"/><g stroke="#b98f4a" stroke-width="1"><line x1="54" y1="26" x2="54" y2="56"/><line x1="60" y1="24" x2="60" y2="56"/><line x1="66" y1="26" x2="66" y2="56"/></g></svg>`}
+};
+Object.assign(MOTIFS,{
+ elfico:{grad:'linear-gradient(180deg,#dfeecf,#eef4e0)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g opacity=".45"><path d="M32 0 L22 80" stroke="#f3e6b8" stroke-width="7"/><path d="M60 0 L58 80" stroke="#f3e6b8" stroke-width="5"/><path d="M90 0 L104 80" stroke="#f3e6b8" stroke-width="7"/></g><g stroke="#5c8a5f" stroke-width="3" fill="none"><path d="M18 80 Q15 40 22 14"/><path d="M102 80 Q106 44 98 16"/></g><g fill="#7bb083"><ellipse cx="22" cy="18" rx="10" ry="18"/><ellipse cx="98" cy="20" rx="9" ry="16"/></g><path d="M40 82 Q60 58 80 82" fill="none" stroke="#c9a24a" stroke-width="2.4"/><path d="M60 58 l4 8 -4 5 -4 -5z" fill="#d8bb5e"/><path d="M0 70 Q60 62 120 70 V80 H0Z" fill="#6f9e72"/></svg>`},
+ bruma:{grad:'linear-gradient(180deg,#3b3f47,#565162)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="#8a8f98" opacity=".32"><ellipse cx="40" cy="30" rx="48" ry="8"/><ellipse cx="82" cy="46" rx="46" ry="7"/><ellipse cx="50" cy="62" rx="52" ry="8"/></g><g fill="#c9ccc0" opacity=".8"><circle cx="20" cy="16" r="1"/><circle cx="46" cy="24" r="1.2"/><circle cx="70" cy="14" r="1"/><circle cx="96" cy="30" r="1.1"/><circle cx="34" cy="42" r="1"/></g><circle cx="86" cy="22" r="8" fill="#d7d2b8"/><circle cx="86" cy="22" r="5" fill="#bfb98f"/><path d="M0 62 Q60 54 120 62 V80 H0Z" fill="#2b2e35"/></svg>`},
+ candles:{grad:'linear-gradient(180deg,#e8f0e6,#f2f4e6)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><line x1="10" y1="66" x2="112" y2="66" stroke="#c9cdbf" stroke-width="1.5"/><g><rect x="19" y="46" width="6" height="16" fill="#8bbf9f"/><line x1="22" y1="42" x2="22" y2="66" stroke="#8bbf9f" stroke-width="1.5"/><rect x="37" y="38" width="6" height="18" fill="#8bbf9f"/><line x1="40" y1="32" x2="40" y2="60" stroke="#8bbf9f" stroke-width="1.5"/><rect x="55" y="46" width="6" height="10" fill="#d98a8a"/><line x1="58" y1="40" x2="58" y2="60" stroke="#d98a8a" stroke-width="1.5"/><rect x="73" y="30" width="6" height="16" fill="#8bbf9f"/><line x1="76" y1="24" x2="76" y2="50" stroke="#8bbf9f" stroke-width="1.5"/><rect x="91" y="20" width="6" height="16" fill="#8bbf9f"/><line x1="94" y1="14" x2="94" y2="40" stroke="#8bbf9f" stroke-width="1.5"/></g></svg>`},
+ crypto:{grad:'linear-gradient(180deg,#e9e6f2,#f1eef6)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g stroke="#b9a9d6" stroke-width="1.4"><line x1="24" y1="20" x2="60" y2="40"/><line x1="60" y1="40" x2="96" y2="22"/><line x1="60" y1="40" x2="60" y2="66"/></g><g fill="#a99cc8"><circle cx="24" cy="20" r="4"/><circle cx="96" cy="22" r="4"/><circle cx="60" cy="66" r="4"/></g><circle cx="60" cy="40" r="16" fill="#e6c15e"/><circle cx="60" cy="40" r="16" fill="none" stroke="#cda63f" stroke-width="1.5"/><text x="60" y="46" font-size="16" font-weight="800" text-anchor="middle" fill="#8a6a1e" font-family="Georgia,serif">₿</text></svg>`},
+ gold:{grad:'linear-gradient(180deg,#f3ecd6,#f6f0dd)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="#e6c15e" stroke="#cda63f" stroke-width="1"><path d="M40 60 h40 l6 8 h-52z"/><path d="M28 50 h34 l6 8 h-46z"/><path d="M66 50 h28 l6 8 h-40z"/><path d="M46 40 h34 l6 8 h-46z"/></g><path d="M98 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2df9a"/></svg>`},
+ buildings:{grad:'linear-gradient(180deg,#d7e0ea,#eef1e8)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="#8ba0b0"><rect x="14" y="40" width="18" height="34"/><rect x="36" y="28" width="16" height="46"/><rect x="56" y="46" width="16" height="28"/><rect x="76" y="20" width="18" height="54"/><rect x="98" y="38" width="14" height="36"/></g><g fill="#eef2ee" opacity=".8"><rect x="18" y="44" width="3" height="3"/><rect x="24" y="44" width="3" height="3"/><rect x="40" y="32" width="3" height="3"/><rect x="46" y="32" width="3" height="3"/><rect x="80" y="26" width="3" height="3"/><rect x="86" y="26" width="3" height="3"/><rect x="80" y="34" width="3" height="3"/></g><path d="M0 74 H120 V80 H0Z" fill="#6f8494"/></svg>`},
+ piggy:{grad:'linear-gradient(180deg,#fbe4ea,#f6ecdf)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><ellipse cx="58" cy="48" rx="28" ry="20" fill="#f3a9bf"/><circle cx="80" cy="42" r="9" fill="#f3a9bf"/><circle cx="82" cy="42" r="1.6" fill="#8a4a5c"/><path d="M86 42 h6" stroke="#e07d99" stroke-width="3"/><rect x="52" y="30" width="12" height="3" rx="1.5" fill="#d67d97"/><rect x="40" y="64" width="6" height="8" fill="#f3a9bf"/><rect x="70" y="64" width="6" height="8" fill="#f3a9bf"/><circle cx="50" cy="20" r="6" fill="#e6c15e"/><path d="M46 24 h8" stroke="#cda63f" stroke-width="1"/></svg>`},
+ macro:{grad:'linear-gradient(180deg,#dfeaf0,#eef3ea)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><circle cx="44" cy="42" r="22" fill="#8fbfd0"/><g stroke="#5f97ab" stroke-width="1.5" fill="none"><ellipse cx="44" cy="42" rx="22" ry="9"/><ellipse cx="44" cy="42" rx="9" ry="22"/><line x1="22" y1="42" x2="66" y2="42"/></g><path d="M74 60 L86 46 L94 52 L108 30" fill="none" stroke="#5b8466" stroke-width="2.5"/><path d="M108 30 l-6 -1 2 6z" fill="#5b8466"/></svg>`},
+ space:{grad:'linear-gradient(180deg,#20233f,#3a2b52)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><g fill="#efe9d0"><circle cx="18" cy="20" r="1.2"/><circle cx="40" cy="14" r="1"/><circle cx="100" cy="18" r="1.3"/><circle cx="30" cy="40" r="1"/><circle cx="86" cy="48" r="1"/></g><circle cx="96" cy="26" r="12" fill="#c98b7a" opacity=".8"/><g transform="rotate(35 56 44)"><path d="M52 32 q4 -10 8 0 v18 h-8z" fill="#eef2ee"/><path d="M52 50 l-4 8 h4z" fill="#e2a079"/><path d="M60 50 l4 8 h-4z" fill="#e2a079"/><circle cx="56" cy="40" r="2.4" fill="#8fb9c9"/></g></svg>`},
+ ember:{grad:'linear-gradient(180deg,#3a2a2a,#5a3535)',art:`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><path d="M60 20 c10 14 -6 16 -6 26 a10 10 0 0 0 20 0 c0 -6 -3 -8 -3 -8 8 6 12 12 6 22 -6 10 -22 10 -28 0 -5 -10 3 -18 11 -40z" fill="#e2895f" opacity=".9"/><g fill="#f0b06a"><circle cx="30" cy="50" r="2"/><circle cx="90" cy="46" r="2"/><circle cx="44" cy="30" r="1.5"/></g></svg>`}
+});
+const CATS=[["Naturaleza y Biblia", [["meadow", "Prado"], ["tree", "Árbol"], ["forest", "Bosque"], ["sea", "Mar"], ["mountains", "Montañas"], ["sunrise", "Amanecer"], ["rainbow", "Arcoíris"], ["blossom", "Flor de cerezo"]]], ["Cielo y misterio", [["night", "Noche"], ["cosmos", "Cosmos"], ["space", "Espacio"], ["fog", "Niebla"]]], ["Fe y clásicos", [["sinai", "Sinaí"], ["castle", "Castillo"], ["scroll", "Pergamino"], ["book", "Libro"], ["lyre", "Lira"]]], ["Fantasía", [["elfico", "Élfico · ESDLA"], ["bruma", "Bruma · Sanderson"], ["ember", "Brasas"]]], ["Economía", [["candles", "Velas · bolsa"], ["crypto", "Cripto"], ["gold", "Oro / materias"], ["buildings", "Inmobiliario"], ["piggy", "Ahorro"], ["macro", "Macroeconomía"]]]];
+
+function coverSVG(id){ const m=MOTIFS[id]||MOTIFS.book; return '<div class="cover" style="background:'+m.grad+'">'+m.art+'</div>'; }
+/* galería */
+(function(){ let h=''; for(const [cat,items] of CATS){ h+='<div class="gal-cat">'+cat+'</div><div class="gal">';
+  for(const [id,name] of items){ h+='<div class="item">'+coverSVG(id)+'<div class="nm">'+name+'</div><div class="id">'+id+'</div></div>'; }
+  h+='</div>'; } document.getElementById('gallery').innerHTML=h; })();
+
+/* árbol (réplica fiel de heroHTML) */
+const POS=[[-14,-58],[16,-56],[-24,-44],[26,-46],[0,-70],[-30,-58],[32,-58],[8,-64],[-8,-50],[20,-64]];
+function renderTree(){
+  const ch=+document.getElementById('chR').value, fb=+document.getElementById('fbR').value;
+  const g=Math.max(0.02,Math.min(1,(ch/1189)*0.6+Math.min(fb/10,1)*0.4));
+  const sc=(0.62+g*0.52), n=Math.round(g*10);
+  let bl=''; for(let i=0;i<n;i++){ const[x,y]=POS[i]; bl+='<circle cx="'+(84+x)+'" cy="'+(150+y)+'" r="2.4" fill="var(--accent-soft)" opacity=".9"/>'; }
+  document.getElementById('treeStage').innerHTML=
+    '<svg viewBox="0 0 400 172" preserveAspectRatio="xMidYMid slice">'
+    +'<circle cx="330" cy="42" r="26" fill="var(--sun)" opacity=".92"/>'
+    +'<g fill="#fff" opacity=".5"><ellipse cx="70" cy="40" rx="30" ry="11"/><ellipse cx="100" cy="45" rx="20" ry="8"/></g>'
+    +'<g fill="#fff" opacity=".38"><ellipse cx="210" cy="28" rx="26" ry="9"/><ellipse cx="236" cy="33" rx="17" ry="7"/></g>'
+    +'<path d="M0 120 Q100 96 200 112 T400 104 V172 H0Z" fill="var(--hill-a)"/>'
+    +'<path d="M0 138 Q120 116 240 132 T400 126 V172 H0Z" fill="var(--hill-b)"/>'
+    +'<path d="M0 158 Q160 142 400 152 V172 H0Z" fill="var(--hill-c)"/>'
+    +'<rect x="79" y="120" width="10" height="34" rx="4" fill="var(--trunk)"/>'
+    +'<g style="transform:scale('+sc.toFixed(3)+');transform-origin:84px 150px;transition:transform .35s cubic-bezier(.2,.8,.2,1)">'
+    +'<circle cx="84" cy="104" r="26" fill="var(--tree)"/><circle cx="62" cy="112" r="17" fill="var(--tree-2)"/><circle cx="106" cy="112" r="17" fill="var(--tree-2)"/><circle cx="84" cy="88" r="17" fill="var(--tree-2)"/>'+bl+'</g></svg>'
+    +'<div class="hero-copy"><div class="g">Buenos días 🌱</div><div class="p">"Un capítulo cada día."</div></div>';
+  document.getElementById('chO').textContent=ch;
+  document.getElementById('fbO').textContent=fb;
+  document.getElementById('gO').textContent=g.toFixed(2);
+  document.getElementById('scO').textContent=sc.toFixed(2);
+  document.getElementById('flO').textContent=n;
+}
+/* cartera (réplica de econHero, colores deterministas para la demo) */
+function renderEcon(){
+  const read=+document.getElementById('ebR').value;
+  const g=Math.max(0.08,Math.min(1,read/8)), nC=4+Math.round(g*6);
+  let candles='', px=18; const cs=96/nC;
+  for(let i=0;i<nC;i++){ const h=10+Math.round((i/nC)*40*g)+((i%2)?6:0); const up=((i*3+read)%10)>3; const col=up?'#8bbf9f':'#e0a0a0';
+    candles+='<g><rect x="'+px+'" y="'+(150-h)+'" width="'+(cs*0.5)+'" height="'+h+'" rx="1.5" fill="'+col+'" style="transition:all .35s ease"/>'
+      +'<line x1="'+(px+cs*0.25)+'" y1="'+(150-h-6)+'" x2="'+(px+cs*0.25)+'" y2="'+(150-6)+'" stroke="'+col+'" stroke-width="1.4"/></g>'; px+=cs; }
+  document.getElementById('econStage').innerHTML=
+    '<svg viewBox="0 0 400 180" preserveAspectRatio="none">'
+    +'<line x1="18" y1="150" x2="382" y2="150" stroke="rgba(120,130,120,.4)" stroke-width="1.5"/>'
+    +'<g transform="scale(3.3,1.15) translate(0,6)">'+candles+'</g>'
+    +'<g><circle cx="340" cy="44" r="16" fill="#e6c15e"/><text x="340" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#8a6a1e" font-family="Georgia,serif">€</text></g></svg>'
+    +'<div class="econ-copy"><div class="v">'+read+' libro'+(read!==1?'s':'')+'</div><div class="l">tu cartera crece 📈</div></div>';
+  document.getElementById('ebO').textContent=read;
+  document.getElementById('egO').textContent=g.toFixed(2);
+  document.getElementById('ncO').textContent=nC;
+}
+['chR','fbR'].forEach(id=>document.getElementById(id).addEventListener('input',renderTree));
+document.getElementById('ebR').addEventListener('input',renderEcon);
+document.getElementById('themebar').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return;
+  document.documentElement.setAttribute('data-theme',b.dataset.t);
+  [...document.querySelectorAll('#themebar button')].forEach(x=>x.classList.toggle('on',x===b)); });
+renderTree(); renderEcon();
+</script>
+</body></html>
